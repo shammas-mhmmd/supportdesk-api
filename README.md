@@ -2,7 +2,30 @@
 
 A small, runnable Python portfolio project demonstrating a support-ticket workflow with FastAPI, SQLite, authentication, authorization, and a responsive browser dashboard.
 
-**Project status:** working local prototype with synthetic data. This is an AI-assisted portfolio project by design; it is not a deployed commercial product or a claim of prior paid engineering work.
+**Project status:** working local prototype and publicly hosted sandbox with synthetic data. This is an AI-assisted portfolio project by design; it is not a deployed commercial product or a claim of prior paid engineering work.
+
+**Automated checks:** [GitHub Actions (11 tests passing)](https://github.com/shammas-mhmmd/supportdesk-api/actions/runs/52332647348) · [Validation record](VALIDATION.md) · [Interview walkthrough](INTERVIEW.md)
+
+## Live demo
+
+[Open the hosted SupportDesk sandbox](https://supportdesk-api-re3n.onrender.com/).
+
+- Customer: `customer@example.test`
+- Support agent: `agent@example.test`
+- Public demo password for both: `SupportDesk-Demo`
+
+Each browser gets its own disposable SQLite database, which expires after 30 minutes. Use fictional information only. The free Render instance may take a minute to wake up after inactivity.
+
+The deployed entry point is `app.public_demo:app`, a bounded, per-browser sandbox around the same FastAPI API used locally. The additional automated isolation test checks that one visitor's token and tickets are inaccessible to another visitor. A separate local run still uses the seeded random-password workflow below.
+
+### Try the support workflow (90 seconds)
+
+1. Sign in as the support agent using the fictional credentials above.
+2. Open **Menu image missing** and click **Claim ticket**.
+3. Select **Move to In progress**. The assigned agent and status should update.
+4. Check the activity timeline for both the **Claimed** and **Status changed** events.
+
+Use this as an interview practice exercise: explain expected versus observed results, not just what the buttons do.
 
 ## Features
 
@@ -99,7 +122,7 @@ The test suite creates temporary isolated databases. It exercises authentication
 
 ## What is intentionally out of scope
 
-This is a learning project, not internet-ready enterprise software. A real deployment should use HTTPS, rate limits, secure cookie/CSRF or appropriately designed token storage, account recovery, database migrations, backups, monitoring, and a production database such as PostgreSQL. Do not publicly deploy the demo database containing its generated credentials. SQLite is a deliberate local-prototype choice to keep development reproducible.
+This is a learning project with a disposable public sandbox, not production-ready enterprise software. A real deployment should use HTTPS, rate limits, secure cookie/CSRF or appropriately designed token storage, account recovery, database migrations, backups, monitoring, and a production database such as PostgreSQL. Do not publicly deploy the demo database containing its generated credentials. SQLite is a deliberate local-prototype choice to keep development reproducible.
 
 ## Explore the code
 
@@ -109,9 +132,11 @@ app/
   security.py       Password hashing and session tokens
   main.py           API routes, permissions and business rules
   seed.py           Local-only synthetic demo data
+  public_demo.py     Isolated temporary browser sandboxes
   static/           Dashboard (HTML, CSS and JavaScript)
 tests/
   test_api.py       Automated API and workflow checks
+  test_public_demo.py  Public demo isolation checks
 .github/workflows/  CI test configuration
 INTERVIEW.md        Walkthrough and hands-on exercises
 ```
